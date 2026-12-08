@@ -24,6 +24,30 @@
           "value": "这一极值给出随维数变化的最佳噪声比例上界，保证任意一对测量都能通过混合变为联合可测，并确定能够达到该上界的测量。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one gives scalar probability distributions with joint product distribution and robustness zero. The λ interval contains both endpoints, and a deterministic joint POVM shows feasibility at λ=1.",
+        "correspondence": {
+          "conclusion": "The noise fraction is at most (1 − 1/√d)/2 for every pair, and the same fraction is attained by a pair of MUB measurements in each dimension.",
+          "correspondence": "The first conjunct of wishpool_target_prop gives the upper bound and the second records an attaining MUB pair. Fin indices are relabelings of the original finite effect families. The displayed infimum is a minimum by compactness and feasibility at weight 1.",
+          "definitions": "POVMs are positive semidefinite effects with sum I. Robustness minimises the common arbitrary noise weight making two mixtures the marginals of a single POVM. A MUB pair is represented by two orthonormal column families with squared cross overlaps 1/d.",
+          "hypotheses": "d, m and n are positive integers. The measurements have the same complex dimension, with independently varying finite outcome counts.",
+          "reviewer": "site-review-aAf0havEmAM0-I14vscltwduLtxRbct1Chp5IuGeGXw",
+          "scope": "Ordinary finite POVMs on one system, with the generalised incompatibility noise of Definition 13. The process-tester conjecture in (H5)–(H7) involves tester normalizations and its own robustness.",
+          "source_statement": "arXiv:1511.00976v2, PDF p. 20, Appendix H opening paragraph and (H1)–(H4). Definition 13 in §VI.A and Eq. (49) specify robustness, and §III.A defines POVM compatibility."
+        },
+        "dependencies": "Source definitions use §III.A and Definition 13. The official file elaborated independently in the pinned Lean and Mathlib environment. The later written proof gives the mathematics through Eqs. (53)–(54), (59), (69), (75) and (85) of arXiv:1906.00448v5.",
+        "domains": "All positive complex dimensions and all nonempty finite outcome sets, including different sizes. The basis witness uses d outcomes on each side.",
+        "evidence": {
+          "audit_sha256": "6d50926174143b44c720cc0323660a1c18bc28cb43c8a8580c490e82decaa230",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27bdd4185151b650d590b3017af89bf7a7f5ac275cf8e572ca4c3bbd493078d2"
+        },
+        "nonvacuity": "Deterministic POVMs exist for all positive outcome counts. The computational and Fourier bases furnish the MUB geometry in each positive dimension.",
+        "preparer": "site-publication-15a5fd7f345d09ddeebcc76c3561b36693e63b0a",
+        "reviewer": "site-review-aAf0havEmAM0-I14vscltwduLtxRbct1Chp5IuGeGXw",
+        "source_sha256": "c83578c525923e1d3aed6b25dedc11b86b2119751d51a4277474e7ae5fc02681",
+        "target_digest": "44bebdf45988c79d03d5c46eaab90b45c9477280dfb0659a1b1c1f8e3cd4b355"
+      },
       "source": {
         "authors": [
           "Michal Sedlák",
@@ -37,7 +61,7 @@
         "revision": "15a5fd7f345d09ddeebcc76c3561b36693e63b0a",
         "sha256": "c83578c525923e1d3aed6b25dedc11b86b2119751d51a4277474e7ae5fc02681"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44bebdf45988c79d03d5c46eaab90b45c9477280dfb0659a1b1c1f8e3cd4b355"
     }
   }
