@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and single-outcome measurements are included. On a nonzero Hilbert space the empty effect sum cannot equal the identity.",
+      "clause": "finite-povms",
+      "conclusion": "The quantified pair is compared to a bound that depends solely on the common Hilbert space dimension.",
+      "definitions": "SedlakPOVM.IsPOVM requires positive semidefinite complex d by d effects and sum equal to the identity, the ordinary POVM condition.",
+      "dependencies": "PosSemidef, finite sums and the complex matrix identity come from the pinned Mathlib environment.",
+      "hypotheses": "Each finite outcome set is identified with an ordinal Fin m or Fin n by relabeling. Positive dimension and nonempty outcome sets match the measurement setting.",
+      "nonvacuity": "For any counts m,n > 0, a POVM can put the identity on outcome 0 and zero on every other outcome.",
+      "quantifiers": "The outer quantifier runs over each d > 0. The first conjunct quantifies independently over m,n > 0 and over every pair of POVMs with those counts.",
+      "scope_and_credit": "This is the scope of the opening POVM question in Sedlák, Reitzner, Chiribella and Ziman, arXiv:1511.00976v2, Appendix H.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At λ = 0 the equations test joint measurability of the original measurements. At λ = 1 deterministic noise marginals are feasible.",
+      "clause": "definition-13-noise",
+      "conclusion": "These witnesses give exactly joint measurability of the two noisy POVMs in Eq. (49) and Definition 13.",
+      "definitions": "CompatibleAt imposes both mixture equations as marginal equalities. Robustness is sInf of feasible real λ satisfying 0 ≤ λ ≤ 1.",
+      "dependencies": "Uses joint measurability in §III.A, Eq. (49) and Definition 13 in §VI.A. The three POVM predicates and the mixing equations are in the frozen file.",
+      "hypotheses": "The three witness families have positive semidefinite effects and sum to the identity on the same space as A and B.",
+      "nonvacuity": "The feasible set contains 1 and is compact for fixed dimensions and outcomes. Each witness effect lies in the compact interval from 0 to I and the marginal constraints are closed, so the infimum is attained.",
+      "quantifiers": "At a common λ, the two noise POVMs are chosen independently on the respective outcome sets and one joint POVM is chosen on their Cartesian product.",
+      "scope_and_credit": "The noise is arbitrary POVM noise as in Definition 13. The later generalised robustness uses the complementary retained weight η = 1 − λ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d = 1 all effects are scalars and the product of the two outcome distributions gives a joint POVM at λ = 0.",
+      "clause": "sharp-upper-bound",
+      "conclusion": "Every such pair has Rₘ at most (1 − 1/√d)/2, the value quoted for the computational and Fourier pair in Eq. (H4).",
+      "definitions": "The compared quantity is the minimum feasible noise weight, represented as an infimum.",
+      "dependencies": "Uses the POVM compatibility and robustness definitions in Target.lean, and Real.sqrt on the real cast of d.",
+      "hypotheses": "The input pair satisfies IsPOVM on its respective outcome sets and d is a positive integer.",
+      "nonvacuity": "The domain contains deterministic POVMs at every d and the second conjunct supplies a pair attaining the bound.",
+      "quantifiers": "For each d > 0 and every finite POVM pair at that dimension, including unequal outcome counts.",
+      "scope_and_credit": "The original paper proposes extremality. Designolle, Farkas and Kaniewski later proved the arbitrary-outcome bound in Eqs. (53), (59) and (85) of arXiv:1906.00448v5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 1 the two one-vector bases meet the overlap condition |⟨u,v⟩|² = 1, and the robustness is zero.",
+      "clause": "mub-attainment",
+      "conclusion": "The pair attains the same robustness as the universal bound, which makes that bound an actual maximum.",
+      "definitions": "Each basis is represented by columns of a square matrix satisfying U†U = I or V†V = I. The squared modulus of the cross Gram entry equals 1/d. basisEffects takes the rank-one column outer products.",
+      "dependencies": "Uses conjugate transpose, matrix multiplication, the complex norm, and the frozen basisEffects and robustness definitions.",
+      "hypotheses": "The column families form orthonormal bases in dimension d. The two resulting effect families satisfy IsPOVM and have d outcomes each.",
+      "nonvacuity": "The computational basis and the normalised discrete Fourier basis exist in every positive dimension and have squared overlaps 1/d.",
+      "quantifiers": "For each d > 0 there exist U,V, with the overlap condition for every pair of column indices a,b.",
+      "scope_and_credit": "Appendix H (H1)–(H4) gives the example and credits Haapasalo for its value. Designolle, Farkas and Kaniewski show the MUB values in Eqs. (69) and (75). The next Appendix H paragraph instead considers the separate tester extremum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27bdd4185151b650d590b3017af89bf7a7f5ac275cf8e572ca4c3bbd493078d2",
+  "repository": "lean4human/L4H-20261208-232917-7910-SedlakPOVMMaximalRobustness",
+  "reviewer_operation": "site-review-aAf0havEmAM0-I14vscltwduLtxRbct1Chp5IuGeGXw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English and Chinese statements give the common dimensions, independent outcome counts, shared noise weight with separate noise POVMs, single joint POVM, sharp upper bound, and attaining MUB measurements. The frozen manuscript and exact registered Lean file agree on all these conditions. Effects are positive semidefinite and normalized. Compactness of the finite POVM witness spaces and feasibility at weight 1 justify the use of an infimum for Definition 13. The attainment conjunct identifies the maximum, and the author and written-answer credits match the cited source and later results.",
+  "source_digest": "c83578c525923e1d3aed6b25dedc11b86b2119751d51a4277474e7ae5fc02681",
+  "target_id": "proposition"
+}
