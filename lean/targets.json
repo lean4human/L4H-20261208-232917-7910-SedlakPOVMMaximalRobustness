@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-232917-7910-SedlakPOVMMaximalRobustness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, consider all pairs of finite positive operator-valued measurements (POVMs) on $\\mathbb C^d$, with arbitrary, independently varying numbers of outcomes. Is the maximum of their incompatibility robustness\n$$\n\\frac12\\left(1-\\frac1{\\sqrt d}\\right),\n$$\nwith equality attained by a pair of rank-one projective measurements associated with two mutually unbiased orthonormal bases?\n\nThe claim asks for a universal upper bound by the displayed number and a mutually unbiased pair attaining equality in each dimension.",
+          "title": "Sedlák–Reitzner–Chiribella–Ziman conjecture on maximal POVM incompatibility robustness",
+          "value": "The maximum gives the sharp dimension-dependent fraction of arbitrary noise needed to make every pair of measurements jointly measurable. Its attainment identifies measurements that saturate this bound."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，考虑 $\\mathbb C^d$ 上所有有限正算子值测量（POVM）对，两组测量的结果数可以各自任意取值。其不相容鲁棒性的最大值是否为\n$$\n\\frac12\\left(1-\\frac1{\\sqrt d}\\right),\n$$\n并且由两组相互无偏的标准正交基所对应的一对秩一投影测量达到？\n\n命题要求在每个维数中证明所示值为普适上界，并给出一对取到等号的相互无偏基测量。",
+          "title": "Sedlák–Reitzner–Chiribella–Ziman 关于 POVM 最大不相容鲁棒性的猜想",
+          "value": "这一极值给出随维数变化的最佳噪声比例上界，保证任意一对测量都能通过混合变为联合可测，并确定能够达到该上界的测量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michal Sedlák",
+          "Daniel Reitzner",
+          "Giulio Chiribella",
+          "Mário Ziman"
+        ],
+        "locator": "arXiv:1511.00976v2, Appendix H, p. 20, opening paragraph and Eqs. (H1)–(H4). Definition 13 in §VI.A specifies the robustness.",
+        "path": "README.md",
+        "prior_credit": "Erkka Haapasalo computed the computational/Fourier pair's value in §5.1, Theorem 4, restated in Appendix H, Eq. (H4). Sébastien Designolle, Máté Farkas and Jędrzej Kaniewski proved the universal bound and MUB attainment for arbitrary finite outcome counts for generalised incompatibility robustness, using visibility ηᵍ = 1 − Rₘ. See arXiv:1906.00448v5, Eqs. (59), (69), (75) and (85).",
+        "revision": "15a5fd7f345d09ddeebcc76c3561b36693e63b0a",
+        "sha256": "c83578c525923e1d3aed6b25dedc11b86b2119751d51a4277474e7ae5fc02681"
+      },
+      "state": "preparing",
+      "target_digest": "44bebdf45988c79d03d5c46eaab90b45c9477280dfb0659a1b1c1f8e3cd4b355"
+    }
+  }
 }
