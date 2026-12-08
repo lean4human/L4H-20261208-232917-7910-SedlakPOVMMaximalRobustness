@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$, consider all pairs of finite positive operator-valued measurements (POVMs) on $\\mathbb C^d$, with arbitrary, independently varying numbers of outcomes.",
+      "id": "finite-povms",
+      "lean_fragment": "0 < m → 0 < n → IsPOVM A → IsPOVM B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_b G_{ab}=(1-\\lambda)A_a+\\lambda E_a,",
+      "id": "definition-13-noise",
+      "lean_fragment": "IsPOVM E ∧ IsPOVM F ∧ IsPOVM G ∧\n      (∀ a, ∑ b, G (a, b) = (1 - lam) • A a + lam • E a) ∧\n      (∀ b, ∑ a, G (a, b) = (1 - lam) • B b + lam • F b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claim asks for a universal upper bound by the displayed number",
+      "id": "sharp-upper-bound",
+      "lean_fragment": "robustness A B ≤ (1 - 1 / Real.sqrt (d : ℝ)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with equality attained by a pair of rank-one projective measurements associated with two mutually unbiased orthonormal bases?",
+      "id": "mub-attainment",
+      "lean_fragment": "Uᴴ * U = 1 ∧ Vᴴ * V = 1 ∧\n      (∀ a b, ‖(Uᴴ * V) a b‖ ^ 2 = 1 / (d : ℝ)) ∧\n      IsPOVM (basisEffects U) ∧ IsPOVM (basisEffects V) ∧\n      robustness (basisEffects U) (basisEffects V) = (1 - 1 / Real.sqrt (d : ℝ)) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15a5fd7f345d09ddeebcc76c3561b36693e63b0a",
+  "reading": {
+    "en": {
+      "contribution": "The opening of Appendix H conjectures that two mutually unbiased rank-one projective measurements attain the maximum of Rₘ. Its computational and Fourier example fixes the conjectured value (1 − 1/√d)/2.",
+      "credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the conjecture in arXiv:1511.00976v2, Appendix H. Haapasalo computed the example in Theorem 4 of arXiv:1502.04881v2. Designolle, Farkas and Kaniewski later proved unrestricted POVM optimality in arXiv:1906.00448v5.",
+      "motivation": "The question asks for the largest fraction of arbitrary measurement noise needed to make two finite POVMs jointly measurable at a fixed dimension.",
+      "statement": "For each positive integer $d$, consider all pairs of finite positive operator-valued measurements (POVMs) on $\\mathbb C^d$, with arbitrary, independently varying numbers of outcomes. Is the maximum of their incompatibility robustness\n$$\n\\frac12\\left(1-\\frac1{\\sqrt d}\\right),\n$$\nwith equality attained by a pair of rank-one projective measurements associated with two mutually unbiased orthonormal bases?\n\nThe claim asks for a universal upper bound by the displayed number and a mutually unbiased pair attaining equality in each dimension.",
+      "title": "Sedlák–Reitzner–Chiribella–Ziman conjecture on maximal POVM incompatibility robustness"
+    },
+    "zh": {
+      "contribution": "附录 H 首段猜测相互无偏的两组秩一投影测量达到 Rₘ 的最大值。计算基与傅里叶基的例子确定猜测值为 (1 − 1/√d)/2。",
+      "credit": "Michal Sedlák、Daniel Reitzner、Giulio Chiribella 和 Mário Ziman 在 arXiv:1511.00976v2 附录 H 提出猜想。Haapasalo 在 arXiv:1502.04881v2 定理 4 中求出所举例子的值。Designolle、Farkas 和 Kaniewski 后来在 arXiv:1906.00448v5 证明了任意有限结果数下的最优性。",
+      "motivation": "固定系统维数后，原题询问使一对有限 POVM 联合可测最多需要多大的任意测量噪声比例。",
+      "statement": "对每个正整数 $d$，考虑 $\\mathbb C^d$ 上所有有限正算子值测量（POVM）对，两组测量的结果数可以各自任意取值。其不相容鲁棒性的最大值是否为\n$$\n\\frac12\\left(1-\\frac1{\\sqrt d}\\right),\n$$\n并且由两组相互无偏的标准正交基所对应的一对秩一投影测量达到？\n\n命题要求在每个维数中证明所示值为普适上界，并给出一对取到等号的相互无偏基测量。",
+      "title": "Sedlák–Reitzner–Chiribella–Ziman 关于 POVM 最大不相容鲁棒性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-232917-7910-SedlakPOVMMaximalRobustness",
+  "review_scope": {
+    "boundary_cases": "Dimension one gives scalar probability distributions with joint product distribution and robustness zero. The λ interval contains both endpoints, and a deterministic joint POVM shows feasibility at λ=1.",
+    "correspondence": {
+      "conclusion": "The noise fraction is at most (1 − 1/√d)/2 for every pair, and the same fraction is attained by a pair of MUB measurements in each dimension.",
+      "correspondence": "The first conjunct of wishpool_target_prop gives the upper bound and the second records an attaining MUB pair. Fin indices are relabelings of the original finite effect families. The displayed infimum is a minimum by compactness and feasibility at weight 1.",
+      "definitions": "POVMs are positive semidefinite effects with sum I. Robustness minimises the common arbitrary noise weight making two mixtures the marginals of a single POVM. A MUB pair is represented by two orthonormal column families with squared cross overlaps 1/d.",
+      "hypotheses": "d, m and n are positive integers. The measurements have the same complex dimension, with independently varying finite outcome counts.",
+      "reviewer": "site-review-aAf0havEmAM0-I14vscltwduLtxRbct1Chp5IuGeGXw",
+      "scope": "Ordinary finite POVMs on one system, with the generalised incompatibility noise of Definition 13. The process-tester conjecture in (H5)–(H7) involves tester normalizations and its own robustness.",
+      "source_statement": "arXiv:1511.00976v2, PDF p. 20, Appendix H opening paragraph and (H1)–(H4). Definition 13 in §VI.A and Eq. (49) specify robustness, and §III.A defines POVM compatibility."
+    },
+    "dependencies": "Source definitions use §III.A and Definition 13. The official file elaborated independently in the pinned Lean and Mathlib environment. The later written proof gives the mathematics through Eqs. (53)–(54), (59), (69), (75) and (85) of arXiv:1906.00448v5.",
+    "domains": "All positive complex dimensions and all nonempty finite outcome sets, including different sizes. The basis witness uses d outcomes on each side.",
+    "nonvacuity": "Deterministic POVMs exist for all positive outcome counts. The computational and Fourier bases furnish the MUB geometry in each positive dimension.",
+    "preparer": "site-publication-15a5fd7f345d09ddeebcc76c3561b36693e63b0a",
+    "reviewer": "site-review-aAf0havEmAM0-I14vscltwduLtxRbct1Chp5IuGeGXw",
+    "source_sha256": "c83578c525923e1d3aed6b25dedc11b86b2119751d51a4277474e7ae5fc02681",
+    "target_digest": "44bebdf45988c79d03d5c46eaab90b45c9477280dfb0659a1b1c1f8e3cd4b355"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Sedlák",
+      "Daniel Reitzner",
+      "Giulio Chiribella",
+      "Mário Ziman"
+    ],
+    "locator": "arXiv:1511.00976v2, Appendix H, p. 20, opening paragraph and Eqs. (H1)–(H4). Definition 13 in §VI.A specifies the robustness.",
+    "path": "README.md",
+    "prior_credit": "Erkka Haapasalo computed the computational/Fourier pair's value in §5.1, Theorem 4, restated in Appendix H, Eq. (H4). Sébastien Designolle, Máté Farkas and Jędrzej Kaniewski proved the universal bound and MUB attainment for arbitrary finite outcome counts for generalised incompatibility robustness, using visibility ηᵍ = 1 − Rₘ. See arXiv:1906.00448v5, Eqs. (59), (69), (75) and (85).",
+    "revision": "15a5fd7f345d09ddeebcc76c3561b36693e63b0a",
+    "sha256": "c83578c525923e1d3aed6b25dedc11b86b2119751d51a4277474e7ae5fc02681"
+  },
+  "source_digest": "c83578c525923e1d3aed6b25dedc11b86b2119751d51a4277474e7ae5fc02681",
+  "sources": {
+    "README.md": {
+      "sha256": "c83578c525923e1d3aed6b25dedc11b86b2119751d51a4277474e7ae5fc02681"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Analysis.Real.Sqrt\nimport Mathlib.LinearAlgebra.Matrix.PosDef\n\nopen scoped BigOperators ComplexOrder Matrix\n\n/-- A finite POVM has positive semidefinite effects that sum to the identity. -/\ndef SedlakPOVM.IsPOVM {d : ℕ} {ι : Type} [Fintype ι]\n    (A : ι → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ a, (A a).PosSemidef) ∧ ∑ a, A a = 1\n\n/-- Independent noise POVMs make the two mixtures marginals of a single joint POVM. -/\ndef SedlakPOVM.CompatibleAt {d m n : ℕ} (lam : ℝ)\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (B : Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∃ (E : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (F : Fin n → Matrix (Fin d) (Fin d) ℂ)\n    (G : Fin m × Fin n → Matrix (Fin d) (Fin d) ℂ),\n    IsPOVM E ∧ IsPOVM F ∧ IsPOVM G ∧\n      (∀ a, ∑ b, G (a, b) = (1 - lam) • A a + lam • E a) ∧\n      (∀ b, ∑ a, G (a, b) = (1 - lam) • B b + lam • F b)\n\n/-- The infimum of the feasible noise weights from Definition 13. -/\nnoncomputable def SedlakPOVM.robustness {d m n : ℕ}\n    (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n    (B : Fin n → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  sInf {lam : ℝ | 0 ≤ lam ∧ lam ≤ 1 ∧ CompatibleAt lam A B}\n\n/-- The effects associated with the columns of an orthonormal basis matrix. -/\ndef SedlakPOVM.basisEffects {d : ℕ} (U : Matrix (Fin d) (Fin d) ℂ) :\n    Fin d → Matrix (Fin d) (Fin d) ℂ :=\n  fun a i j => U i a * star (U j a)\n\nopen SedlakPOVM\n\n/-- Appendix H's sharp bound over arbitrary finite outcome counts, attained by a MUB pair. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    (∀ (m n : ℕ) (A : Fin m → Matrix (Fin d) (Fin d) ℂ)\n      (B : Fin n → Matrix (Fin d) (Fin d) ℂ),\n      0 < m → 0 < n → IsPOVM A → IsPOVM B →\n      robustness A B ≤ (1 - 1 / Real.sqrt (d : ℝ)) / 2) ∧\n    ∃ U V : Matrix (Fin d) (Fin d) ℂ,\n      Uᴴ * U = 1 ∧ Vᴴ * V = 1 ∧\n      (∀ a b, ‖(Uᴴ * V) a b‖ ^ 2 = 1 / (d : ℝ)) ∧\n      IsPOVM (basisEffects U) ∧ IsPOVM (basisEffects V) ∧\n      robustness (basisEffects U) (basisEffects V) = (1 - 1 / Real.sqrt (d : ℝ)) / 2\n",
+    "state": "preparing",
+    "target_digest": "44bebdf45988c79d03d5c46eaab90b45c9477280dfb0659a1b1c1f8e3cd4b355"
+  },
+  "target_id": "proposition"
+}
